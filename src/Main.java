@@ -1,3 +1,5 @@
+import java.time.LocalDate;
+
 public class Main {
 
     public static void printLeapYear(int year) {
@@ -41,7 +43,7 @@ public class Main {
 
         //задание 2
         int clientOS = 1;
-        int clientDeviceYear = 2015;
+        int clientDeviceYear = LocalDate.now().getYear();
         choiceOfSystem(clientOS, clientDeviceYear);
 
         //3 задание
