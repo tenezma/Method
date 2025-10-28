@@ -11,13 +11,14 @@ public class Main {
     }
 
     public static void choiceOfSystem(int operationSystem, int yearsOfDevice) {
-        if (operationSystem == 0 && yearsOfDevice <= 2015) {
+        int currentYear = LocalDate.now().getYear();
+        if (operationSystem == 0 && yearsOfDevice < currentYear) {
             System.out.println("Установите облегченную версию приложения для iOS по ссылке");
-        } else if (operationSystem == 1 && yearsOfDevice <= 2015) {
+        } else if (operationSystem == 1 && yearsOfDevice < currentYear) {
             System.out.println("Установите облегченную версию приложения для android по ссылке");
-        } else if (operationSystem == 0 && yearsOfDevice > 2015) {
+        } else if (operationSystem == 0 && yearsOfDevice >= currentYear) {
             System.out.println("Установите версию приложения для iOS по ссылке");
-        } else if ((operationSystem == 1 && yearsOfDevice > 2015)) {
+        } else if ((operationSystem == 1 && yearsOfDevice >= currentYear)) {
             System.out.println("Установите версию приложения для Android по ссылке");
         }
     }
@@ -42,8 +43,8 @@ public class Main {
         printLeapYear(year);
 
         //задание 2
-        int clientOS = 1;
-        int clientDeviceYear = LocalDate.now().getYear();
+        int clientOS = 0;
+        int clientDeviceYear=2025;
         choiceOfSystem(clientOS, clientDeviceYear);
 
         //3 задание
